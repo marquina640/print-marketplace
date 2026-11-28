@@ -621,3 +621,50 @@ export function emailAutoReleased({
     `,
   })
 }
+
+export function emailCertificationMoreInfo({
+  to, name, requestedLevel, adminNotes,
+}: { to: string; name: string | null; requestedLevel: number; adminNotes: string }) {
+  const greeting = name ? `Hi ${name},` : 'Hi there,'
+  return sendEmail({
+    to,
+    subject: 'Your certification application: additional information needed',
+    html: `
+      <h2 style="margin:0 0 8px;font-size:20px;font-weight:800;color:#1a1625;">Additional information needed</h2>
+      <p style="margin:0 0 16px;color:#6b6760;font-size:14px;line-height:1.6;">
+        ${greeting} We reviewed your application for <strong style="color:#1a1625;">Level ${requestedLevel} certification</strong> and need a bit more information before we can proceed.
+      </p>
+      <div style="background:#f5f4f0;border-radius:10px;padding:16px 20px;margin:0 0 20px;">
+        <p style="margin:0;color:#1a1625;font-size:14px;line-height:1.6;">${adminNotes}</p>
+      </div>
+      <p style="margin:0;color:#6b6760;font-size:14px;line-height:1.6;">
+        Please reply to this email or resubmit your application from your profile once you have the additional information ready.
+      </p>
+      ${ctaButton('Go to my profile', `${APP_URL}/profile/setup`)}
+    `,
+  })
+}
+
+export function emailCertificationRejected({
+  to, name, requestedLevel, adminNotes,
+}: { to: string; name: string | null; requestedLevel: number; adminNotes: string | null }) {
+  const greeting = name ? `Hi ${name},` : 'Hi there,'
+  return sendEmail({
+    to,
+    subject: 'Your certification application was not approved',
+    html: `
+      <h2 style="margin:0 0 8px;font-size:20px;font-weight:800;color:#1a1625;">Application not approved</h2>
+      <p style="margin:0 0 16px;color:#6b6760;font-size:14px;line-height:1.6;">
+        ${greeting} After reviewing your application for <strong style="color:#1a1625;">Level ${requestedLevel} certification</strong>, we were not able to approve it at this time.
+      </p>
+      ${adminNotes ? `
+      <div style="background:#f5f4f0;border-radius:10px;padding:16px 20px;margin:0 0 20px;">
+        <p style="margin:0;color:#1a1625;font-size:14px;line-height:1.6;">${adminNotes}</p>
+      </div>` : ''}
+      <p style="margin:0;color:#6b6760;font-size:14px;line-height:1.6;">
+        You are welcome to apply again once you have addressed the feedback above. If you have any questions, reply to this email.
+      </p>
+      ${ctaButton('Go to my profile', `${APP_URL}/profile/setup`)}
+    `,
+  })
+}
