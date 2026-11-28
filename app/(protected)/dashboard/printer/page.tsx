@@ -172,10 +172,17 @@ export default async function PrinterDashboardPage({ searchParams }: PageProps) 
   const needsPaypalMigration = !!paypalEmail && !stripeAccountId && !usesPayPalByDesign
   const isAdminPreview   = !!previewUserId
 
-  // Earnings: sum of accepted quote prices for delivered/completed jobs
-  const totalEarned = acceptedQuotes
+  // Earnings: net maker share (88%) per currency for delivered/completed jobs
+  const earnedByCurrency = acceptedQuotes
     .filter((q) => deliveredJobIds.has(q.job_id))
-    .reduce((sum, q) => sum + (q.price ?? 0), 0)
+    .reduce<Record<string, number>>((acc, q) => {
+      const cur = (q as any).currency ?? 'CHF'
+      acc[cur] = (acc[cur] ?? 0) + (q.price ?? 0) * 0.88
+      return acc
+    }, {})
+  const totalEarnedDisplay = Object.entries(earnedByCurrency)
+    .map(([cur, amt]) => formatCurrency(Math.round(amt * 100) / 100, cur))
+    .join(' + ') || formatCurrency(0, 'CHF')
 
   // Acceptance rate: % of all quotes that were accepted
   const totalQuotes = allMyQuotes?.length ?? 0
@@ -207,7 +214,7 @@ export default async function PrinterDashboardPage({ searchParams }: PageProps) 
   const stats = [
     { label: 'Active Jobs',      value: activeJobsCount,                          color: 'text-emerald-600' },
     { label: 'Pending Quotes',   value: activePendingQuotes.length,               color: 'text-amber-600'   },
-    { label: 'Total Earned',     value: `$${totalEarned.toFixed(0)}`,             color: 'text-ink-900', isText: true },
+    { label: 'Total Earned',     value: totalEarnedDisplay,                       color: 'text-ink-900', isText: true },
     { label: 'Acceptance Rate',  value: `${acceptanceRate}%`,                     color: acceptanceRate >= 50 ? 'text-emerald-600' : 'text-warm-500', isText: true },
   ]
 
@@ -385,7 +392,7 @@ export default async function PrinterDashboardPage({ searchParams }: PageProps) 
           </div>
           <div className="flex items-center justify-between mt-2 px-1">
             <p className="text-xs text-warm-400">{totalQuotes} total quotes submitted · {acceptedQuotes.length} accepted</p>
-            <p className="text-xs font-semibold text-emerald-700">${totalEarned.toFixed(0)} earned</p>
+            <p className="text-xs font-semibold text-emerald-700">{totalEarnedDisplay} earned</p>
           </div>
         </section>
       )}
