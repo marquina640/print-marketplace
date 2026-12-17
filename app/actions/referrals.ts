@@ -19,7 +19,6 @@ export async function createReferralCode(input: {
   influencer_name: string
   influencer_email: string | null
   instagram_handle: string | null
-  referred_maker_commission_months: number | null
 }): Promise<{ error?: string; code?: any }> {
   try {
     await assertAdmin()
