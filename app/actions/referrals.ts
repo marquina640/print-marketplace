@@ -39,7 +39,7 @@ export async function activateReferralWaiver(
   try {
     await assertAdmin()
 
-    const tierMonths: Record<string, number> = { story: 1, post: 2, reel: 4 }
+    const tierMonths: Record<string, number> = { story: 1, post: 1, reel: 2 }
     const months = tierMonths[tier]
     if (!months) return { error: 'Invalid tier' }
 

@@ -22,7 +22,7 @@ interface PendingCommission {
   pending_count: number
 }
 
-const TIER_MONTHS: Record<string, number> = { story: 1, post: 2, reel: 4 }
+const TIER_MONTHS: Record<string, number> = { story: 1, post: 1, reel: 2 }
 
 export function ReferralPanel({ codes, appUrl, pendingCommissions }: { codes: ReferralCode[]; appUrl: string; pendingCommissions: PendingCommission[] }) {
   const [, startTransition] = useTransition()
