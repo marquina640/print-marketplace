@@ -156,7 +156,7 @@ export const PRINTER_BRANDS: Record<string, string[]> = {
   ],
   'Anycubic':     [
     'Kobra 2', 'Kobra 2 Neo', 'Kobra 2 Max', 'Kobra 2 Pro', 'Kobra 3', 'Kobra 3 Max', 'Kobra S1', 'Kobra S1 Max', 'Kobra X',
-    'Photon Mono 4', 'Photon Mono M5S', 'Photon Mono M7 Pro', 'Photon M3 Max', 'Photon D2',
+    'Photon Mono 4', 'Photon Mono M5S', 'Photon Mono M5s Pro', 'Photon Mono M7 Pro', 'Photon M3 Max', 'Photon D2',
   ],
   'Qidi Tech':    ['X-Max 3', 'X-Plus 3', 'X-Smart 3', 'Q1 Pro', 'X-CF Pro', 'iFast'],
   'Sovol':        ['SV06', 'SV06 Plus', 'SV07', 'SV07 Plus', 'SV08'],
@@ -191,7 +191,7 @@ export const PRINTER_BRANDS: Record<string, string[]> = {
   'Glowforge':    ['Pro', 'Plus', 'Basic', 'Aura'],
   'Thunder Laser':['Nova 35', 'Nova 51', 'Odin 22', 'Bolt'],
   'Trotec':       ['Speedy 100', 'Speedy 300', 'Speedy 400', 'Speedy 360'],
-  'Creality Laser':['Falcon 2 Pro 22W', 'Falcon 2 Pro', 'Falcon 2', 'Falcon'],
+  'Creality Laser':['Falcon A1 10W', 'Falcon 2 Pro 22W', 'Falcon 2 Pro', 'Falcon 2', 'Falcon'],
   'ComMarker':    ['B6 Mopa', 'B4 20W', 'B4', 'Omni 1'],
   'Boss Laser':   ['LS-3655', 'LS-2440', 'LS-1630', 'HP Series'],
   'K40 / Generic':['K40 CO2', 'Blue Box CO2', 'Other CO2'],
@@ -209,7 +209,7 @@ export const CATEGORY_BRANDS: Record<MachineCategory, string[]> = {
 
 export const BRAND_MODELS_FOR_CATEGORY: Record<string, Partial<Record<MachineCategory, string[]>>> = {
   'Elegoo':    { fdm: ['Neptune 4', 'Neptune 4 Max', 'Neptune 4 Pro', 'Neptune 4 Plus'], resin: ['Mars 4', 'Mars 4 Max', 'Mars 4 Ultra', 'Mars 5 Ultra', 'Saturn 4', 'Saturn 4 Ultra', 'Saturn 3 Ultra'] },
-  'Anycubic':  { fdm: ['Kobra 2', 'Kobra 2 Neo', 'Kobra 2 Max', 'Kobra 2 Pro', 'Kobra 3', 'Kobra 3 Max', 'Kobra S1', 'Kobra S1 Max', 'Kobra X'], resin: ['Photon Mono 4', 'Photon Mono M5S', 'Photon Mono M7 Pro', 'Photon M3 Max', 'Photon D2'] },
+  'Anycubic':  { fdm: ['Kobra 2', 'Kobra 2 Neo', 'Kobra 2 Max', 'Kobra 2 Pro', 'Kobra 3', 'Kobra 3 Max', 'Kobra S1', 'Kobra S1 Max', 'Kobra X'], resin: ['Photon Mono 4', 'Photon Mono M5S', 'Photon Mono M5s Pro', 'Photon Mono M7 Pro', 'Photon M3 Max', 'Photon D2'] },
   'Creality':  { fdm: ['Ender 3', 'Ender 3 Pro', 'Ender 3 V2', 'Ender 3 S1', 'Ender 3 S1 Pro', 'Ender 3 V3', 'Ender 3 V3 KE', 'Ender 3 Max Neo', 'Ender 5', 'Ender 5 Pro', 'Ender 5 Plus', 'Ender 5 S1', 'CR-10', 'CR-10 V2', 'CR-10 V3', 'CR-10 Smart Pro', 'CR-M4', 'K1', 'K1 Max', 'K1C', 'K2', 'K2 Plus'], resin: ['Halot One', 'Halot Mage', 'Halot Mage Pro'] },
   'Prusa':     { fdm: ['MK4S', 'MK4', 'MK3S+', 'MK3S', 'MK3.5', 'CORE One', 'XL', 'XL 5-Tool', 'MINI+'], resin: ['SL1S Speed', 'SL1'] },
   'Zortrax':   { fdm: ['M200 Plus', 'M300 Plus'], resin: ['Inkspire 2'] },
