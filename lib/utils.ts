@@ -184,7 +184,7 @@ export const PRINTER_BRANDS: Record<string, string[]> = {
   'Desktop Metal':['Studio System', 'Studio System+', 'Shop System'],
   'Other / DIY':  ['Custom Build', 'RepRap', 'Other'],
   // ── Laser cutters ──
-  'xTool':        ['S1', 'P2', 'F1 Ultra', 'F1', 'M1 Ultra', 'M1', 'D1 Pro 20W', 'D1 Pro 10W', 'D1 Pro 5W', 'D1'],
+  'xTool':        ['S1', 'P2', 'M2', 'F1 Ultra', 'F1', 'M1 Ultra', 'M1', 'D1 Pro 20W', 'D1 Pro 10W', 'D1 Pro 5W', 'D1'],
   'Sculpfun':     ['S30 Ultra 33W', 'S30 Ultra 20W', 'S30 Pro Max', 'S30 Pro', 'S30', 'S10 Pro', 'S10', 'S9'],
   'Atomstack':    ['X70 Pro', 'X50 Pro', 'A30 Pro', 'A20 Pro', 'S20 Pro', 'X20 Pro', 'A10 Pro'],
   'Ortur':        ['Laser Master 3 LE', 'Laser Master 3', 'Laser Master 2 Pro S2', 'Laser Master 2 Pro'],
